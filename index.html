@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kebijakan Privasi — Taaruf App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark:  #1a3a2a;
+      --green-mid:   #2d6a4f;
+      --green-light: #52b788;
+      --green-pale:  #d8f3dc;
+      --gold:        #c9a84c;
+      --gold-light:  #f0d9a0;
+      --cream:       #faf7f0;
+      --cream-dark:  #f0ead8;
+      --text-dark:   #1a1a1a;
+      --text-mid:    #3d3d3d;
+      --text-light:  #6b6b6b;
+      --white:       #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    /* ── GEOMETRIC BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(82,183,136,0.07) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #3a7d5c 100%);
+      color: var(--white);
+      padding: 64px 24px 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,255,255,0.015) 30px, rgba(255,255,255,0.015) 60px);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .header-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.25);
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    header h1 span { color: var(--gold-light); }
+
+    .header-meta {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-meta span {
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-left: 4px solid var(--green-light);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 48px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    }
+
+    .toc h2 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--green-mid);
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 24px;
+    }
+
+    @media (max-width: 500px) { .toc ol { grid-template-columns: 1fr; } }
+
+    .toc li { font-size: 0.88rem; }
+
+    .toc a {
+      color: var(--green-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover { color: var(--gold); }
+
+    /* ── SECTIONS ── */
+    section {
+      margin-bottom: 40px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.05);
+      scroll-margin-top: 24px;
+    }
+
+    @media (max-width: 600px) { section { padding: 24px 20px; } }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--green-pale);
+      color: var(--green-mid);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    section h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    section h2 .icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    section p {
+      color: var(--text-mid);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    section p:last-child { margin-bottom: 0; }
+
+    ul.policy-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+
+    ul.policy-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      color: var(--text-mid);
+      font-size: 0.95rem;
+    }
+
+    ul.policy-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--green-light);
+      font-size: 0.8rem;
+      top: 3px;
+    }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: linear-gradient(135deg, var(--green-pale), #eaf7ee);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      border-left: 3px solid var(--green-light);
+    }
+
+    .highlight p {
+      color: var(--green-dark) !important;
+      font-weight: 500;
+      margin: 0 !important;
+    }
+
+    /* ── AYAT BOX ── */
+    .ayat-box {
+      background: linear-gradient(135deg, #fdf8ee, #faf3dc);
+      border: 1px solid var(--gold-light);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .ayat-box .arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      color: var(--green-dark);
+      line-height: 2;
+      margin-bottom: 8px;
+    }
+
+    .ayat-box .terjemah {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-radius: 20px;
+      padding: 36px 40px;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .contact-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .contact-card p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .contact-info a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 10px 20px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .contact-info a:hover { background: rgba(255,255,255,0.2); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--cream-dark);
+      color: var(--text-light);
+      font-size: 0.82rem;
+    }
+
+    footer .footer-logo {
+      font-weight: 700;
+      color: var(--green-mid);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      color: var(--green-mid);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .back-top:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header id="top">
+  <div class="header-inner">
+    <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="logo-mark">🕌</div>
+    <h1>Kebijakan <span>Privasi</span></h1>
+    <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; margin-top:8px;">Taaruf App — Ikhtiar Menjemput Ridha-Nya</p>
+    <div class="header-meta">
+      <span>📅 Berlaku sejak: 1 Januari 2025</span>
+      <span>🔄 Terakhir diperbarui: Januari 2025</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── CONTAINER ── -->
+<div class="container">
+
+  <!-- INTRO -->
+  <section>
+    <p>
+      Selamat datang di <strong>Taaruf App</strong>. Kami berkomitmen untuk menjaga privasi dan keamanan data pribadi setiap pengguna. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, dan melindungi informasi Anda saat menggunakan aplikasi kami.
+    </p>
+    <p>
+      Dengan mendaftar dan menggunakan Taaruf App, Anda menyatakan telah membaca, memahami, dan menyetujui Kebijakan Privasi ini. Apabila Anda tidak menyetujui ketentuan ini, mohon untuk tidak menggunakan layanan kami.
+    </p>
+    <div class="ayat-box">
+      <div class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا</div>
+      <div class="terjemah">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri." — QS. Ar-Rum: 21</div>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>Daftar Isi</h2>
+    <ol>
+      <li><a href="#s1">Informasi yang Kami Kumpulkan</a></li>
+      <li><a href="#s2">Cara Penggunaan Informasi</a></li>
+      <li><a href="#s3">Penyimpanan & Keamanan Data</a></li>
+      <li><a href="#s4">Berbagi Informasi</a></li>
+      <li><a href="#s5">Hak Pengguna</a></li>
+      <li><a href="#s6">Konten & Foto Profil</a></li>
+      <li><a href="#s7">Komunikasi & Chat</a></li>
+      <li><a href="#s8">Anak di Bawah Umur</a></li>
+      <li><a href="#s9">Perubahan Kebijakan</a></li>
+      <li><a href="#s10">Hubungi Kami</a></li>
+    </ol>
+  </div>
+
+  <!-- S1 -->
+  <section id="s1">
+    <div class="section-number">01</div>
+    <h2><span class="icon">📋</span> Informasi yang Kami Kumpulkan</h2>
+    <p>Kami mengumpulkan informasi yang Anda berikan secara langsung saat mendaftar dan menggunakan aplikasi, meliputi:</p>
+    <ul class="policy-list">
+      <li><strong>Data Identitas:</strong> Nama lengkap, jenis kelamin, tanggal lahir, dan nomor telepon.</li>
+      <li><strong>Data Domisili:</strong> Provinsi, kota/kabupaten, dan kecamatan tempat tinggal.</li>
+      <li><strong>Data Profil:</strong> Pendidikan terakhir, pekerjaan, tinggi badan, deskripsi diri, dan kriteria pasangan.</li>
+      <li><strong>Foto Profil:</strong> Foto diri yang Anda unggah secara sukarela.</li>
+      <li><strong>Data Komunikasi:</strong> Pesan yang dikirim melalui fitur chat dalam aplikasi.</li>
+      <li><strong>Data Teknis:</strong> Informasi perangkat, sistem operasi, dan log aktivitas untuk keperluan teknis.</li>
+    </ul>
+  </section>
+
+  <!-- S2 -->
+  <section id="s2">
+    <div class="section-number">02</div>
+    <h2><span class="icon">⚙️</span> Cara Penggunaan Informasi</h2>
+    <p>Informasi yang kami kumpulkan digunakan untuk tujuan-tujuan berikut:</p>
+    <ul class="policy-list">
+      <li>Membuat dan mengelola akun pengguna Anda.</li>
+      <li>Memfasilitasi proses ta'aruf antara pengguna yang saling berminat.</li>
+      <li>Melakukan verifikasi identitas pengguna untuk keamanan bersama.</li>
+      <li>Menampilkan profil Anda kepada pengguna lain yang sudah terverifikasi.</li>
+      <li>Mengirimkan notifikasi terkait aktivitas akun dan pesan baru.</li>
+      <li>Meningkatkan kualitas layanan dan pengalaman pengguna.</li>
+      <li>Mematuhi kewajiban hukum yang berlaku.</li>
+    </ul>
+    <div class="highlight">
+      <p>🔒 Kami tidak menggunakan data Anda untuk keperluan iklan komersial pihak ketiga.</p>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section id="s3">
+    <div class="section-number">03</div>
+    <h2><span class="icon">🛡️</span> Penyimpanan & Keamanan Data</h2>
+    <p>Keamanan data Anda adalah prioritas utama kami. Langkah-langkah yang kami terapkan:</p>
+    <ul class="policy-list">
+      <li>Data disimpan di server yang dilindungi dengan enkripsi SSL/TLS.</li>
+      <li>Kata sandi disimpan dalam bentuk terenkripsi (hashed) dan tidak dapat dibaca oleh siapapun.</li>
+      <li>Akses ke database dibatasi hanya untuk tim teknis yang berwenang.</li>
+      <li>Sistem dipantau secara berkala untuk mendeteksi aktivitas mencurigakan.</li>
+    </ul>
+    <p>
+      Meskipun kami menerapkan langkah keamanan terbaik, tidak ada sistem yang 100% aman. Kami mendorong Anda untuk menjaga kerahasiaan kata sandi dan segera melaporkan jika menemukan aktivitas mencurigakan pada akun Anda.
+    </p>
+  </section>
+
+  <!-- S4 -->
+  <section id="s4">
+    <div class="section-number">04</div>
+    <h2><span class="icon">🤝</span> Berbagi Informasi</h2>
+    <p>Kami <strong>tidak menjual</strong> data pribadi Anda kepada pihak ketiga. Informasi Anda hanya dapat dibagikan dalam kondisi berikut:</p>
+    <ul class="policy-list">
+      <li><strong>Pengguna Lain:</strong> Profil Anda (nama, foto, domisili, deskripsi) dapat dilihat oleh pengguna terverifikasi lainnya sesuai fitur aplikasi.</li>
+      <li><strong>Mediator:</strong> Tim mediator kami dapat mengakses percakapan untuk memastikan proses ta'aruf berjalan sesuai adab.</li>
+      <li><strong>Kewajiban Hukum:</strong> Kami dapat mengungkapkan informasi jika diwajibkan oleh hukum atau perintah pengadilan yang sah.</li>
+      <li><strong>Perlindungan Hak:</strong> Jika diperlukan untuk melindungi hak, keamanan, dan properti pengguna lain atau pihak kami.</li>
+    </ul>
+  </section>
+
+  <!-- S5 -->
+  <section id="s5">
+    <div class="section-number">05</div>
+    <h2><span class="icon">✅</span> Hak Pengguna</h2>
+    <p>Sebagai pengguna, Anda memiliki hak-hak berikut terkait data pribadi Anda:</p>
+    <ul class="policy-list">
+      <li><strong>Hak Akses:</strong> Melihat data pribadi yang kami simpan tentang Anda.</li>
+      <li><strong>Hak Koreksi:</strong> Memperbarui atau memperbaiki data yang tidak akurat.</li>
+      <li><strong>Hak Penghapusan:</strong> Meminta penghapusan akun dan data pribadi Anda.</li>
+      <li><strong>Hak Pembatasan:</strong> Meminta pembatasan pemrosesan data dalam kondisi tertentu.</li>
+      <li><strong>Hak Portabilitas:</strong> Meminta salinan data Anda dalam format yang dapat dibaca mesin.</li>
+    </ul>
+    <p>Untuk menggunakan hak-hak tersebut, silakan hubungi kami melalui kontak yang tersedia di bagian akhir dokumen ini.</p>
+  </section>
+
+  <!-- S6 -->
+  <section id="s6">
+    <div class="section-number">06</div>
+    <h2><span class="icon">🖼️</span> Konten & Foto Profil</h2>
+    <ul class="policy-list">
+      <li>Foto profil yang Anda unggah hanya dapat dilihat oleh pengguna yang sudah terverifikasi.</li>
+      <li>Kami berhak menghapus foto yang dianggap tidak sesuai dengan nilai-nilai Islam dan etika aplikasi.</li>
+      <li>Dengan mengunggah foto, Anda memberikan izin kepada kami untuk menampilkan foto tersebut kepada pengguna lain sesuai fitur aplikasi.</li>
+      <li>Kami tidak menggunakan foto Anda untuk keperluan di luar aplikasi tanpa izin eksplisit Anda.</li>
+    </ul>
+    <div class="highlight">
+      <p>📸 Foto profil disimpan di server kami dan hanya dapat diakses oleh pengguna terverifikasi yang sedang aktif menggunakan aplikasi.</p>
+    </div>
+  </section>
+
+  <!-- S7 -->
+  <section id="s7">
+    <div class="section-number">07</div>
+    <h2><span class="icon">💬</span> Komunikasi & Chat</h2>
+    <p>Fitur chat dalam Taaruf App dirancang dengan prinsip keamanan dan adab Islam:</p>
+    <ul class="policy-list">
+      <li>Semua percakapan difasilitasi melalui mediator untuk menjaga kesucian proses ta'aruf.</li>
+      <li>Riwayat chat disimpan di server kami selama akun aktif.</li>
+      <li>Tim moderasi berhak memantau percakapan untuk memastikan tidak ada pelanggaran etika.</li>
+      <li>Kami tidak bertanggung jawab atas informasi yang Anda bagikan secara sukarela dalam percakapan.</li>
+      <li>Jika terjadi pelanggaran, kami berhak menutup sesi chat dan menangguhkan akun yang bersangkutan.</li>
+    </ul>
+  </section>
+
+  <!-- S8 -->
+  <section id="s8">
+    <div class="section-number">08</div>
+    <h2><span class="icon">👶</span> Anak di Bawah Umur</h2>
+    <p>
+      Taaruf App <strong>tidak ditujukan</strong> untuk pengguna di bawah usia 18 tahun. Kami tidak secara sengaja mengumpulkan data pribadi dari anak-anak di bawah umur.
+    </p>
+    <p>
+      Jika Anda mengetahui bahwa seseorang yang berusia di bawah 18 tahun telah mendaftar dan menggunakan aplikasi kami, mohon segera hubungi kami agar kami dapat mengambil tindakan yang diperlukan.
+    </p>
+  </section>
+
+  <!-- S9 -->
+  <section id="s9">
+    <div class="section-number">09</div>
+    <h2><span class="icon">🔄</span> Perubahan Kebijakan</h2>
+    <p>
+      Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Setiap perubahan akan diberitahukan melalui notifikasi di dalam aplikasi atau melalui email yang terdaftar, paling lambat 7 (tujuh) hari sebelum perubahan berlaku efektif.
+    </p>
+    <p>
+      Penggunaan Anda yang berkelanjutan terhadap aplikasi setelah perubahan berlaku dianggap sebagai persetujuan Anda terhadap Kebijakan Privasi yang telah diperbarui.
+    </p>
+    <div class="highlight">
+      <p>📌 Kami menyarankan Anda untuk meninjau halaman ini secara berkala agar selalu mengetahui kebijakan terbaru kami.</p>
+    </div>
+  </section>
+
+  <!-- S10 CONTACT -->
+  <div class="contact-card" id="s10">
+    <h2>📬 Hubungi Kami</h2>
+    <p>Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan terkait Kebijakan Privasi ini, jangan ragu untuk menghubungi kami:</p>
+    <div class="contact-info">
+      <a href="https://wa.me/628176717744">
+        💬 WhatsApp Admin Taaruf App
+      </a>
+      <a href="mailto:iipnurafifah@gmail.com">
+        ✉️ iipnurafifah@gmail.com
+      </a>
+    </div>
+  </div>
+
+  <a href="#top" class="back-top">↑ Kembali ke atas</a>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Taaruf App</div>
+  <p>© 2025 Taaruf App. Semua hak dilindungi.</p>
+  <p style="margin-top:4px;">Kebijakan ini berlaku sejak 1 Januari 2025</p>
+  <p style="margin-top:12px; font-style:italic; color:#9a9a9a; font-size:0.78rem;">
+    "Barangsiapa yang menikah, maka ia telah menyempurnakan separuh agamanya." — HR. Al-Baihaqi
+  </p>
+</footer>
+
+</body>
+</html>
